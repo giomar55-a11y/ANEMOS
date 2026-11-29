@@ -3529,21 +3529,33 @@ pubblica.textContent = pubblicazioneEsistente
                 async function () {
 
                     if (!confirm(
-                        "Vuoi pubblicare questa respirazione nella Libreria Condivisa?"
-                    )) {
-                        return;
-                    }
-
+    pubblicazioneEsistente
+        ? "Vuoi aggiornare questa pubblicazione nella Libreria Condivisa?"
+        : "Vuoi pubblicare questa respirazione nella Libreria Condivisa?"
+)) {
+    return;
+}
                     pubblica.disabled = true;
 
                     try {
 
                         const risultato =
-                            await anemosCondivisaPubblica(voce);
+                            pubblicazioneEsistente
+    ? await anemosCondivisaModifica(
+        pubblicazioneEsistente.id,
+        voce
+    )
+    : await anemosCondivisaPubblica(voce);
 
                         if (risultato.successo) {
 
-                            alert("Pubblicazione riuscita.");
+                            alert(
+    pubblicazioneEsistente
+        ? "Pubblicazione aggiornata."
+        : "Pubblicazione riuscita."
+);
+
+renderLibreria();
 
                         } else {
 
