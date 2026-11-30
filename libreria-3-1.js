@@ -3481,13 +3481,13 @@ renderLibreria();
 
                 } else {
 
-                    alert("Salvataggio non riuscito.");
+                    await AnemosDialoghi.errore("Salvataggio non riuscito.");
 
                 }
 
             } catch (errore) {
 
-                alert("Errore durante il salvataggio.");
+                await AnemosDialoghi.errore("Errore durante il salvataggio.");
 
             } finally {
 
@@ -3528,11 +3528,11 @@ pubblica.textContent = pubblicazioneEsistente
                 "click",
                 async function () {
 
-                    if (!confirm(
+                    if (!(await AnemosDialoghi.conferma(
     pubblicazioneEsistente
         ? "Vuoi aggiornare questa pubblicazione nella Libreria Condivisa?"
         : "Vuoi pubblicare questa respirazione nella Libreria Condivisa?"
-)) {
+))) {
     return;
 }
                     pubblica.disabled = true;
@@ -3549,7 +3549,7 @@ pubblica.textContent = pubblicazioneEsistente
 
                         if (risultato.successo) {
 
-                            alert(
+                            await AnemosDialoghi.successo(
     pubblicazioneEsistente
         ? "Pubblicazione aggiornata."
         : "Pubblicazione riuscita."
@@ -3559,13 +3559,13 @@ renderLibreria();
 
                         } else {
 
-                            alert("Pubblicazione non riuscita.");
+                            await AnemosDialoghi.errore("Pubblicazione non riuscita.");
 
                         }
 
                     } catch (errore) {
 
-                        alert("Errore durante la pubblicazione.");
+                        await AnemosDialoghi.errore("Errore durante la pubblicazione.");
 
                     } finally {
 
@@ -3617,11 +3617,11 @@ renderLibreria();
             "click",
             async function () {
 
-                if (!confirm(
-                    "Vuoi eliminare questa pubblicazione dalla Libreria Condivisa?"
-                )) {
-                    return;
-                }
+                if (!(await AnemosDialoghi.conferma(
+    "Vuoi eliminare questa pubblicazione dalla Libreria Condivisa?"
+))) {
+    return;
+}
 
                 eliminaCondivisa.disabled = true;
 
@@ -3634,17 +3634,17 @@ renderLibreria();
 
                         await renderLibreria();
 
-                        alert("Pubblicazione eliminata.");
+                        await AnemosDialoghi.successo("Pubblicazione eliminata.");
 
                     } else {
 
-                        alert("Eliminazione non riuscita.");
+                        await AnemosDialoghi.errore("Eliminazione non riuscita.");
 
                     }
 
                 } catch (errore) {
 
-                    alert("Errore durante l'eliminazione.");
+                    await AnemosDialoghi.errore("Errore durante l'eliminazione.");
 
                 } finally {
 
