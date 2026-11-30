@@ -2019,14 +2019,14 @@ chiudiPannello();
 
 if (eraModifica) {
 
-    renderLibreria();
-
     await AnemosDialoghi.successo(
         "Modifiche salvate."
     );
 
-} else {
+    await renderLibreria();
 
+} else {
+   
     const salvaRespirazione =
         pannello.dataset.tipoSalvataggio ===
         ANEMOS_TIPO_ANEMOSYSTEMA;
