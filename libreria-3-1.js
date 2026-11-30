@@ -1504,7 +1504,7 @@ document.addEventListener(
             !sessionData.session
         ) {
 
-            alert(
+            await AnemosDialoghi.info(
     anemosOttieniLingua() === ANEMOS_LINGUA.ITALIANO
         ? "Per salvare un respiro nella Libreria devi accedere al tuo account ANEMOS."
         : "Per salvare un Anemodromo nella Libreria devi accedere al tuo account ANEMOS."
@@ -1525,7 +1525,7 @@ document.addEventListener(
                     anemos31.anemodromi.length === 0
                 ) {
 
-                    alert(
+                    await AnemosDialoghi.info(
     anemosOttieniLingua() === ANEMOS_LINGUA.ITALIANO
         ? "Crea almeno una fase respiratoria prima di salvare."
         : "Crea almeno un Anemomero prima di salvare."
@@ -1543,7 +1543,7 @@ document.addEventListener(
                     !anemos31.intento
                 ) {
 
-                    alert(
+                    await AnemosDialoghi.info(
                         "Seleziona un Intento prima di salvare."
                     );
 
@@ -1715,7 +1715,7 @@ if (etichettaNome) {
                         !sessionData.session
                     ) {
 
-                       alert(
+                       await AnemosDialoghi.info(
     anemosOttieniLingua() === ANEMOS_LINGUA.ITALIANO
         ? "Per salvare una respirazione nella Libreria devi accedere al tuo account ANEMOS."
         : "Per salvare un Anemosystema nella Libreria devi accedere al tuo account ANEMOS."
@@ -1730,7 +1730,7 @@ if (etichettaNome) {
                         )
                     ) {
 
-                        alert(
+                        await AnemosDialoghi.info(
     anemosOttieniLingua() === ANEMOS_LINGUA.ITALIANO
         ? "La respirazione deve contenere almeno 2 respiri."
         : "L'Anemosystema deve contenere almeno 2 Anemodromi."
@@ -1863,7 +1863,7 @@ if (etichettaNome) {
 
                     if (!nome) {
 
-                        alert(
+                        await AnemosDialoghi.info(
     anemosOttieniLingua() === ANEMOS_LINGUA.ITALIANO
         ? "Inserisci un nome."
         : "Inserisci un nome per l'Anemodromo."
@@ -1887,7 +1887,7 @@ if (
     )
 ) {
 
-    alert(
+    await AnemosDialoghi.info(
         "Seleziona un Intento prima di salvare."
     );
 
@@ -1957,7 +1957,7 @@ if (
                         !risultato.successo
                     ) {
 
-                        alert(
+                        await AnemosDialoghi.errore(
     anemosOttieniLingua() === ANEMOS_LINGUA.ITALIANO
         ? "Non è stato possibile completare il salvataggio."
         : "Non è stato possibile salvare l'Anemodromo."
@@ -2021,7 +2021,7 @@ if (eraModifica) {
 
     renderLibreria();
 
-    alert(
+    await AnemosDialoghi.successo(
         "Modifiche salvate."
     );
 
@@ -2031,7 +2031,7 @@ if (eraModifica) {
         pannello.dataset.tipoSalvataggio ===
         ANEMOS_TIPO_ANEMOSYSTEMA;
 
-    alert(
+    await AnemosDialoghi.successo(
         anemosOttieniLingua() ===
         ANEMOS_LINGUA.ITALIANO
             ? (
@@ -3329,7 +3329,7 @@ if (pannelloLibreria) {
             !risultato.successo
         ) {
 
-            alert(
+            await AnemosDialoghi.errore(
     "Non è stato possibile duplicare " +
     tipoNome +
     "."
@@ -3342,7 +3342,7 @@ if (pannelloLibreria) {
         renderLibreria();
 
 
-        alert(
+        await AnemosDialoghi.successo(
     tipoNome +
     (
         anemosOttieniLingua() ===
@@ -3390,7 +3390,7 @@ if (pannelloLibreria) {
                 : "Anemodromo"
         );
         const conferma =
-            await anemosConferma(
+            await AnemosDialoghi.conferma(
                 "Vuoi eliminare \"" +
                 voce.nome +
                 "\" dalla Libreria?",
@@ -3410,7 +3410,7 @@ if (pannelloLibreria) {
             !risultato.successo
         ) {
 
-            alert(
+            await AnemosDialoghi.errore(
                 "Non è stato possibile eliminare " +
                 tipoNome +
                 "."
@@ -3421,7 +3421,7 @@ if (pannelloLibreria) {
 
         renderLibreria();
 
-        alert(
+        await AnemosDialoghi.successo(
     tipoNome +
     (
         anemosOttieniLingua() ===
