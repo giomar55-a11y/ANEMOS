@@ -3475,7 +3475,7 @@ if (
 
                 if (risultato.successo) {
 
-                    alert("Salvato nella Libreria Personale.");
+                    await AnemosDialoghi.successo("Salvato nella Libreria Personale.");
 
 renderLibreria();
 
