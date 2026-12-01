@@ -196,6 +196,37 @@
                 );
 
                 scheda.appendChild(pulsante);
+                               const pulsanteStato = creaElemento(
+                    "button",
+                    "anemos-admin-action anemos-admin-suspend",
+                    utente.is_suspended
+                        ? "Riattiva utente"
+                        : "Sospendi utente"
+                );
+
+                pulsanteStato.type = "button";
+
+                pulsanteStato.dataset.status =
+                    utente.is_suspended
+                        ? "suspended"
+                        : "active";
+
+                pulsanteStato.addEventListener(
+                    "click",
+                    async function () {
+
+                        pulsanteStato.disabled = true;
+
+                        try {
+                            await modificaSospensione(utente);
+                        } finally {
+                            pulsanteStato.disabled = false;
+                        }
+
+                    }
+                );
+
+                scheda.appendChild(pulsanteStato);
             }
 
             elenco.appendChild(scheda);
