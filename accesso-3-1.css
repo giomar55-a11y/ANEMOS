@@ -1,0 +1,82 @@
+.anemos-accesso-blocco {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    box-sizing: border-box;
+
+    background: rgba(15, 23, 42, 0.96);
+
+    overscroll-behavior: contain;
+    touch-action: none;
+}
+
+.anemos-accesso-pannello {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 24px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    color: #1e293b;
+
+    border-top: 6px solid #dc2626;
+    border-radius: 20px;
+
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.30);
+
+    text-align: center;
+    font-family: inherit;
+}
+
+.anemos-accesso-pannello h2 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #b91c1c;
+}
+
+.anemos-accesso-pannello p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.anemos-accesso-pannello button {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #dc2626;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.anemos-accesso-pannello button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.anemos-accesso-pannello button:focus-visible {
+    outline: 3px solid #94a3b8;
+    outline-offset: 4px;
+}
+
+body:has(.anemos-accesso-blocco) {
+    overflow: hidden;
+}
