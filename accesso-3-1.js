@@ -7,6 +7,26 @@
     let timer = null;
     let overlay = null;
 
+    const elementiBloccati = new Set();
+
+function bloccaInterazioni() {
+    for (const elemento of document.body.children) {
+        if (elemento === overlay) continue;
+        if (elemento.inert) continue;
+
+        elemento.inert = true;
+        elementiBloccati.add(elemento);
+    }
+}
+
+function ripristinaInterazioni() {
+    for (const elemento of elementiBloccati) {
+        elemento.inert = false;
+    }
+
+    elementiBloccati.clear();
+}
+
     function blocca(titolo, messaggio, uscita) {
         if (!overlay) {
             overlay = document.createElement("div");
@@ -55,15 +75,10 @@
         }
 
         overlay.appendChild(pannello);
+        bloccaInterazioni();
     }
 
     function sblocca() {
-        if (overlay) {
-            overlay.remove();
-            overlay = null;
-        }
-    }
-
     async function verifica() {
         const controllo = ++generazione;
 
