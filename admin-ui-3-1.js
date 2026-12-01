@@ -258,7 +258,21 @@
                 return;
             }
 
-            utenti = await AnemosAdmin.listUsers();
+                        utenti = await AnemosAdmin.listUsers();
+
+            const sospesi =
+                await AnemosAdmin.listSuspended();
+
+            const idSospesi = new Set(
+                sospesi.map(s => s.user_id)
+            );
+
+            utenti.forEach(function (utente) {
+
+                utente.is_suspended =
+                    idSospesi.has(utente.user_id);
+
+            });
 
             creaPannello();
 
