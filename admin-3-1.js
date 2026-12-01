@@ -51,10 +51,41 @@
         return data === true;
     }
 
+        async function listSuspended() {
+
+        const { data, error } = await anemosSupabase.rpc(
+            "anemos_admin_list_suspended"
+        );
+
+        if (error) {
+            throw error;
+        }
+
+        return data || [];
+    }
+
+    async function setSuspended(userId, enabled) {
+
+        const { data, error } = await anemosSupabase.rpc(
+            "anemos_admin_set_suspended",
+            {
+                p_user_id: userId,
+                p_enabled: enabled
+            }
+        );
+
+        if (error) {
+            throw error;
+        }
+
+        return data === true;
+    }
+
     window.AnemosAdmin = Object.freeze({
         isAdmin,
         listUsers,
-        setOperator
+        setOperator,
+        listSuspended,
+        setSuspended
     });
-
 })();
