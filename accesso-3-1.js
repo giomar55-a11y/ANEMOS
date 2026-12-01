@@ -79,8 +79,16 @@ function ripristinaInterazioni() {
     }
 
     function sblocca() {
-    async function verifica() {
-        const controllo = ++generazione;
+    if (overlay) {
+        overlay.remove();
+        overlay = null;
+    }
+
+    ripristinaInterazioni();
+}
+
+async function verifica() {
+    const controllo = ++generazione;
 
         try {
             const { data, error } =
