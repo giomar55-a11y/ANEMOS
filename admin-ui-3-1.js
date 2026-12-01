@@ -154,6 +154,20 @@
 
             scheda.append(email, badge, data);
 
+                       const stato = creaElemento(
+                "span",
+                "anemos-admin-status",
+                utente.is_suspended
+                    ? "🔴 Sospeso"
+                    : "🟢 Attivo"
+            );
+
+            stato.dataset.status = utente.is_suspended
+                ? "suspended"
+                : "active";
+
+            scheda.appendChild(stato);
+
             if (!utente.is_admin) {
 
                 const pulsante = creaElemento(
