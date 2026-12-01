@@ -287,7 +287,58 @@
 
         }
     }
+    async function modificaSospensione(utente) {
 
+        const sospendi = !utente.is_suspended;
+
+        const messaggio = sospendi
+            ? "Sospendere l'utente " + utente.email + "?"
+            : "Riattivare l'utente " + utente.email + "?";
+
+        const confermato =
+            await AnemosDialoghi.conferma(messaggio);
+
+        if (!confermato) return;
+
+        try {
+
+            const successo = await AnemosAdmin.setSuspended(
+                utente.user_id,
+                sospendi
+            );
+
+            if (!successo) {
+                throw new Error("Operazione non riuscita");
+            }
+
+            utente.is_suspended = sospendi;
+
+            if (pannello && !pannello.hidden) {
+
+                const ricerca = pannello.querySelector(
+                    ".anemos-admin-search"
+                );
+
+                mostraUtenti(ricerca ? ricerca.value : "");
+
+            }
+
+            await AnemosDialoghi.successo(
+                sospendi
+                    ? "Stato impostato su Sospeso."
+                    : "Utente riattivato."
+            );
+
+        } catch (errore) {
+
+            console.error("ANEMOS Admin:", errore);
+
+            await AnemosDialoghi.errore(
+                "Impossibile modificare lo stato dell'utente."
+            );
+
+        }
+    }
     async function apriPannello() {
 
         try {
