@@ -291,5 +291,88 @@
         apri: apriPannello,
         chiudi: chiudiPannello
     });
+    /* ACCESSO AMMINISTRAZIONE */
 
+    let verificaAccesso = 0;
+
+    function inizializzaAccessoAdmin() {
+
+        const account = document.getElementById(
+            "anemos-auth-utente"
+        );
+
+        if (!account) return;
+
+        const pulsante = creaElemento(
+            "button",
+            "anemos-admin-entry",
+            "Amministrazione"
+        );
+
+        pulsante.id = "anemos-admin-entry";
+        pulsante.type = "button";
+        pulsante.hidden = true;
+
+        pulsante.addEventListener("click", apriPannello);
+
+        account.insertAdjacentElement(
+            "afterend",
+            pulsante
+        );
+
+        anemosSupabase.auth.onAuthStateChange(
+            function (evento, sessione) {
+
+                const verifica = ++verificaAccesso;
+
+                pulsante.hidden = true;
+
+                if (!sessione) {
+
+                    chiudiPannello();
+                    return;
+
+                }
+
+                setTimeout(async function () {
+
+                    try {
+
+                        const autorizzato =
+                            await AnemosAdmin.isAdmin();
+
+                        if (verifica !== verificaAccesso) {
+                            return;
+                        }
+
+                        pulsante.hidden = !autorizzato;
+
+                        if (!autorizzato) {
+                            chiudiPannello();
+                        }
+
+                    } catch (errore) {
+
+                        console.error("ANEMOS Admin:", errore);
+
+                    }
+
+                }, 0);
+
+            }
+        );
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            inizializzaAccessoAdmin
+        );
+
+    } else {
+
+        inizializzaAccessoAdmin();
+
+    }
 })();
