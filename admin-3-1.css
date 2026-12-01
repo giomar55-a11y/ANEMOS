@@ -205,3 +205,36 @@
 .anemos-admin-entry[hidden] {
     display: none !important;
 }
+/* STATO UTENTE */
+
+.anemos-admin-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.anemos-admin-status[data-status="active"] {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.anemos-admin-status[data-status="suspended"] {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* PULSANTI SOSPENSIONE E RIATTIVAZIONE */
+
+.anemos-admin-suspend[data-status="active"] {
+    background: #ffebee;
+    border-color: #ef9a9a;
+    color: #c62828;
+}
+
+.anemos-admin-suspend[data-status="suspended"] {
+    background: #e8f5e9;
+    border-color: #a5d6a7;
+    color: #2e7d32;
+}
